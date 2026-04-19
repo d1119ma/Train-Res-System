@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>System Analytics & Staff Management</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --beige: #F5F5DC;
+            --brown: #4B3621;
+            --burgundy: #800020;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--beige);
+            font-family: 'Segoe UI', sans-serif;
+            color: var(--brown);
+        }
+
+        header {
+            background: var(--brown);
+            padding: 20px 5%;
+            color: var(--beige);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            padding: 40px;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border-left: 10px solid var(--burgundy);
+        }
+
+        .full-width { grid-column: span 2; }
+
+        h2 { margin-bottom: 20px; color: var(--burgundy); text-transform: uppercase; letter-spacing: 1px; }
+
+        /* Staff Table Styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            background-color: var(--brown);
+            color: var(--beige);
+            padding: 15px;
+            text-align: left;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover { background-color: #f9f9f9; }
+
+        .stat-box {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            background: var(--beige);
+            border-radius: 10px;
+            width: 30%;
+        }
+
+        .stat-item h4 { font-size: 24px; color: var(--burgundy); }
+
+        /* Animation for numbers */
+        @keyframes countUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .stat-item { animation: countUp 1s ease-out; }
+
+        nav { padding: 10px 5%; background: #e0e0c0; display: flex; gap: 20px; }
+        nav a { text-decoration: none; color: var(--brown); font-weight: bold; }
+        nav a:hover { color: var(--burgundy); }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Administrator Dashboard</h1>
+    <button onclick="location.href='/'" style="background:var(--burgundy); color:white; border:none; padding:10px 20px; border-radius:5px; cursor:pointer;">Logout</button>
+</header>
+
+<nav>
+    <a href="/analytics">Analytics</a>
+    <a href="/scheduling">Train Scheduling</a>
+    <a href="/dashboard">Live Map</a>
+</nav>
+
+<div class="dashboard-grid">
+    <div class="card">
+        <h2>Financial Growth (Monthly)</h2>
+        <canvas id="revenueChart" height="200"></canvas>
+    </div>
+
+    <div class="card">
+        <h2>Occupancy Rates</h2>
+        <canvas id="capacityChart" height="200"></canvas>
+    </div>
+
+    <div class="card full-width">
+        <h2>Managed Staff (Binary Search Tree Logic)</h2>
+        <p>The following employees are synchronized from the internal BST structure.</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Staff ID</th>
+                    <th>Full Name</th>
+                    <th>Assigned Station</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="staffTable">
+                <tr>
+                    <td>E-101</td>
+                    <td>Ahmed Al-Saud</td>
+                    <td>Central Hub</td>
+                    <td><span style="color:green">● Active</span></td>
+                    <td><button>Edit</button></td>
+                </tr>
+                <tr>
+                    <td>E-102</td>
+                    <td>Fahad Mansour</td>
+                    <td>North Plaza</td>
+                    <td><span style="color:green">● Active</span></td>
+                    <td><button>Edit</button></td>
+                </tr>
+                <tr>
+                    <td>E-103</td>
+                    <td>Sarah Al-Ghamdi</td>
+                    <td>West Terminal</td>
+                    <td><span style="color:orange">● On Break</span></td>
+                    <td><button>Edit</button></td>
+                </tr>
+                <tr>
+                    <td>E-104</td>
+                    <td>Khalid Ibrahim</td>
+                    <td>East Coast Station</td>
+                    <td><span style="color:green">● Active</span></td>
+                    <td><button>Edit</button></td>
+                </tr>
+                <tr>
+                    <td>E-105</td>
+                    <td>Noura Al-Faisal</td>
+                    <td>South Junction</td>
+                    <td><span style="color:red">● Offline</span></td>
+                    <td><button>Edit</button></td>
+                </tr>
+                <tr>
+                    <td>E-106</td>
+                    <td>Mohammed Zeyad</td>
+                    <td>Airport Link</td>
+                    <td><span style="color:green">● Active</span></td>
+                    <td><button>Edit</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card full-width">
+        <h2>System Performance Metrics</h2>
+        <div class="stat-box">
+            <div class="stat-item">
+                <p>Total Revenue</p>
+                <h4>SAR 125,400</h4>
+            </div>
+            <div class="stat-item">
+                <p>Active Trains</p>
+                <h4>14</h4>
+            </div>
+            <div class="stat-item">
+                <p>Satisfaction Score</p>
+                <h4>98.2%</h4>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Revenue Chart Implementation
+    const revCtx = document.getElementById('revenueChart').getContext('2d');
+    new Chart(revCtx, {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+            datasets: [{
+                label: 'Revenue 2026',
+                data: [12000, 19000, 15000, 25000, 22000, 30000],
+                borderColor: '#800020',
+                backgroundColor: 'rgba(128, 0, 32, 0.1)',
+                fill: true,
+                tension: 0.4
+            }]
+        },
+        options: { responsive: true }
+    });
+
+    // Capacity Chart Implementation
+    const capCtx = document.getElementById('capacityChart').getContext('2d');
+    new Chart(capCtx, {
+        type: 'bar',
+        data: {
+            labels: ['Station A', 'Station B', 'Station C', 'Station D'],
+            datasets: [{
+                label: 'Passenger Count',
+                data: [450, 320, 600, 210],
+                backgroundColor: '#4B3621'
+            }]
+        }
+    });
+
+    // Advanced JS for Table Interactions
+    document.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', function() {
+            alert("Staff details access is restricted to Top-Level Management.");
+        });
+    });
+</script>
+</body>
+</html>

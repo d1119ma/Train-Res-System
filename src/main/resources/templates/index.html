@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Train Reservation System | Home</title>
+    <style>
+        /* ================= PROFESSIONAL CSS ================= */
+        :root {
+            --beige: #F5F5DC;
+            --brown: #4B3621;
+            --burgundy: #800020;
+            --white: #ffffff;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--beige);
+            color: var(--brown);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: var(--brown);
+            padding: 20px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            color: var(--beige);
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links button {
+            background-color: var(--burgundy);
+            color: var(--white);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .nav-links button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(128, 0, 32, 0.4);
+            filter: brightness(1.2);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(rgba(75, 54, 33, 0.7), rgba(75, 54, 33, 0.7)), 
+                        url('https://images.unsplash.com/photo-1474487543417-981ceee1c411?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--beige);
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 8vw, 80px);
+            margin-bottom: 20px;
+            animation: slideDown 1.5s ease;
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin-bottom: 40px;
+            animation: fadeIn 2s ease;
+        }
+
+        .cta-btn {
+            background-color: var(--burgundy);
+            color: var(--white);
+            text-decoration: none;
+            padding: 18px 45px;
+            font-size: 18px;
+            border-radius: 50px;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .cta-btn:hover {
+            background: transparent;
+            border-color: var(--beige);
+            color: var(--beige);
+        }
+
+        /* Support Team Section */
+        .team-section {
+            padding: 100px 10%;
+            background-color: var(--white);
+            text-align: center;
+        }
+
+        .team-section h2 {
+            font-size: 40px;
+            margin-bottom: 60px;
+            color: var(--burgundy);
+            position: relative;
+            display: inline-block;
+        }
+
+        .team-section h2::after {
+            content: '';
+            width: 50%;
+            height: 4px;
+            background: var(--brown);
+            position: absolute;
+            bottom: -10px;
+            left: 25%;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .member-card {
+            background: var(--beige);
+            padding: 40px;
+            border-radius: 20px;
+            border-bottom: 5px solid var(--burgundy);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .member-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .member-card h3 {
+            font-size: 22px;
+            color: var(--brown);
+            margin-bottom: 10px;
+        }
+
+        .member-card p {
+            color: var(--burgundy);
+            font-weight: bold;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        /* Animations */
+        @keyframes slideDown {
+            from { transform: translateY(-100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        footer {
+            background: var(--brown);
+            color: var(--beige);
+            padding: 40px;
+            text-align: center;
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Academic Rail System</div>
+        <div class="nav-links">
+            <button onclick="location.href='/login'">System Access</button>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Advanced Reservation</h1>
+        <p>A high-performance Software Engineering project designed for seamless academic train scheduling and ticket management.</p>
+        <a href="/login" class="cta-btn">Get Started Now</a>
+    </section>
+
+    <section class="team-section">
+        <h2>Our Support Team</h2>
+        <div class="team-grid">
+            <div class="member-card">
+                <h3>Deema Attallah Al-Otaibi</h3>
+                <p>Team Leader</p>
+            </div>
+            <div class="member-card">
+                <h3>Rawan Abdulkarim Larozy</h3>
+                <p>Senior Developer</p>
+            </div>
+            <div class="member-card">
+                <h3>Renad Khaled Al-Shuraym</h3>
+                <p>System Architect</p>
+            </div>
+            <div class="member-card">
+                <h3>Deema Ibrahim Alharbi</h3>
+                <p>UX/UI Designer</p>
+            </div>
+            <div class="member-card">
+                <h3>Maysoon Abdullah Alabdullah</h3>
+                <p>Quality Assurance</p>
+            </div>
+            <div class="member-card">
+                <h3>Dina Mohammed Altaweel</h3>
+                <p>Documentation Specialist</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Academic Engineering Project | Al-Imam Muhammad Ibn Saud Islamic University</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling and interactive reveals can be added here
+        document.querySelectorAll('.member-card').forEach(card => {
+            card.addEventListener('mouseover', () => {
+                card.style.borderColor = "#4B3621";
+            });
+            card.addEventListener('mouseout', () => {
+                card.style.borderColor = "#800020";
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Reservation Dashboard</title>
+    <style>
+        :root {
+            --beige: #F5F5DC;
+            --brown: #4B3621;
+            --burgundy: #800020;
+            --gray: #808080;
+        }
+
+        body {
+            background-color: var(--beige);
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        header {
+            background: var(--brown);
+            color: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .main-container {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 30px;
+            padding: 40px;
+            flex-grow: 1;
+        }
+
+        /* Train Cabin Visualizer */
+        .cabin-layout {
+            background: white;
+            border-radius: 50px 50px 10px 10px;
+            border: 5px solid var(--brown);
+            padding: 60px 20px;
+            position: relative;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .aisle {
+            height: 100%;
+            width: 40px;
+            background: #eee;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 0;
+            border-left: 2px dashed #ccc;
+            border-right: 2px dashed #ccc;
+        }
+
+        .seats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 60px;
+            z-index: 10;
+            position: relative;
+        }
+
+        .seat-block {
+            display: grid;
+            grid-template-columns: repeat(2, 70px);
+            grid-template-rows: repeat(8, 70px);
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .seat {
+            width: 70px;
+            height: 70px;
+            background: var(--beige);
+            border: 3px solid var(--brown);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .seat.reserved { background: var(--gray); cursor: not-allowed; color: white; }
+        .seat.selected { background: var(--burgundy); color: white; transform: scale(1.1); }
+
+        /* Control Panel */
+        .control-panel {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-top: 8px solid var(--burgundy);
+        }
+
+        .price-tag {
+            font-size: 35px;
+            color: var(--burgundy);
+            font-weight: 800;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-book { background: var(--burgundy); color: white; }
+        .btn-cancel { background: var(--brown); color: white; }
+
+        /* Custom Alert */
+        #customAlert {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--brown);
+            color: white;
+            padding: 20px 40px;
+            border-radius: 10px;
+            display: none;
+            z-index: 2000;
+            animation: slideInRight 0.5s;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>Reservation Engine | <span id="displayRole">User</span></h2>
+    <button onclick="location.href='/'" style="background:var(--burgundy); color:white; border:none; padding:10px 20px; cursor:pointer; border-radius:5px;">Logout</button>
+</header>
+
+<div class="main-container">
+    <div class="cabin-layout">
+        <div class="aisle"></div>
+        <div class="seats-grid">
+            <div class="seat-block" id="blockA"></div>
+            <div class="seat-block" id="blockB"></div>
+        </div>
+    </div>
+
+    <div class="control-panel">
+        <h3>Ticket Configuration</h3>
+        <hr><br>
+        
+        <label>Passenger Age:</label>
+        <input type="number" id="age" value="20" onchange="calculatePrice()">
+        
+        <br><br>
+        <label><input type="checkbox" id="isStudent" onchange="calculatePrice()"> Student Discount (20%)</label>
+        
+        <div class="price-tag" id="priceDisplay">SAR 100.00</div>
+        
+        <div id="passengerInfo" style="display:none; padding:15px; background:#f9f9f9; border-radius:10px; margin-bottom:15px;">
+            <p><strong>Status:</strong> <span id="seatStatus">Available</span></p>
+            <p><strong>Selected Seat:</strong> #<span id="seatNum">--</span></p>
+        </div>
+
+        <button class="btn-action btn-book" onclick="processBooking()">CONFIRM BOOKING</button>
+        <button class="btn-action btn-cancel" onclick="processCancellation()">CANCEL RESERVATION</button>
+    </div>
+</div>
+
+<div id="customAlert"></div>
+
+<script>
+    let selectedSeat = null;
+    let reservations = new Map();
+    const role = localStorage.getItem('userRole') || 'passenger';
+    document.getElementById('displayRole').innerText = role.toUpperCase();
+
+    function init() {
+        const blockA = document.getElementById('blockA');
+        const blockB = document.getElementById('blockB');
+
+        for(let i=1; i<=32; i++) {
+            const seat = document.createElement('div');
+            seat.className = 'seat';
+            seat.innerText = i;
+            seat.onclick = () => selectSeat(i, seat);
+            
+            if(i <= 16) blockA.appendChild(seat);
+            else blockB.appendChild(seat);
+        }
+    }
+
+    function selectSeat(num, element) {
+        if(reservations.has(num) && role === 'passenger') {
+            showAlert("Seat already reserved!");
+            return;
+        }
+
+        document.querySelectorAll('.seat').forEach(s => s.classList.remove('selected'));
+        element.classList.add('selected');
+        selectedSeat = num;
+
+        document.getElementById('passengerInfo').style.display = 'block';
+        document.getElementById('seatNum').innerText = num;
+        document.getElementById('seatStatus').innerText = reservations.has(num) ? "Reserved" : "Available";
+        
+        calculatePrice();
+    }
+
+    function calculatePrice() {
+        let base = 100;
+        const age = document.getElementById('age').value;
+        const isStudent = document.getElementById('isStudent').checked;
+
+        if(age < 12) base *= 0.5;
+        if(isStudent) base *= 0.8;
+
+        document.getElementById('priceDisplay').innerText = `SAR ${base.toFixed(2)}`;
+    }
+
+    function processBooking() {
+        if(!selectedSeat) { showAlert("Select a seat first!"); return; }
+        if(reservations.has(selectedSeat)) { showAlert("Seat taken!"); return; }
+
+        reservations.set(selectedSeat, {age: document.getElementById('age').value});
+        const el = document.querySelector('.selected');
+        el.classList.add('reserved');
+        el.classList.remove('selected');
+        showAlert("Booking Successful!");
+    }
+
+    function processCancellation() {
+        if(!selectedSeat) return;
+        reservations.delete(selectedSeat);
+        const el = [...document.querySelectorAll('.seat')].find(s => s.innerText == selectedSeat);
+        el.classList.remove('reserved');
+        showAlert("Reservation Cancelled.");
+    }
+
+    function showAlert(msg) {
+        const box = document.getElementById('customAlert');
+        box.innerText = msg;
+        box.style.display = 'block';
+        setTimeout(() => box.style.display = 'none', 3000);
+    }
+
+    init();
+</script>
+</body>
+</html>
